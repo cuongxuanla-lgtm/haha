@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sáng Tạo Số - Kiến Tạo Xanh</title>
+    <style>
+        /* ====== RESET & BASE ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #E8F5E9;
+            color: #333;
+            line-height: 1.5;
+            padding: 10px;
+        }
+        
+        /* ====== SCREENS ====== */
+        .screen {
+            display: none;
+        }
+        
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* ====== HEADER ====== */
+        .header {
+            background: #2E7D32;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* ====== BUTTONS ====== */
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin: 5px 0;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #388E3C;
+        }
+        
+        .btn-outline {
+            background: white;
+            color: #4CAF50;
+            border: 2px solid #4CAF50;
+        }
+        
+        .btn-outline:hover {
+            background: #E8F5E9;
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            width: auto;
+        }
+        
+        /* ====== CARDS ====== */
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* ====== HOME SCREEN ====== */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .feature {
+            flex: 1;
+            min-width: 120px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 28px;
+            margin-bottom: 5px;
+            color: #4CAF50;
+        }
+        
+        /* ====== LESSONS SCREEN ====== */
+        .lesson-card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+            cursor: pointer;
+        }
+        
+        .lesson-card:hover {
+            background: #F1F8E9;
+        }
+        
+        .lesson-card.completed {
+            border-color: #4CAF50;
+            background: #F1F8E9;
+        }
+        
+        .lesson-number {
+            display: inline-block;
+            background: #C8E6C9;
+            color: #2E7D32;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .lesson-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .lesson-status {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* ====== LESSON CONTENT ====== */
+        .content-section {
+            margin-bottom: 15px;
+        }
+        
+        .content-section h3 {
+            color: #2E7D32;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        
+        .example-box {
+            background: #F1F8E9;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 12px 0;
+            border-left: 3px solid #4CAF50;
+        }
+        
+        /* ====== QUIZ ====== */
+        .quiz-progress {
+            background: #E8F5E9;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #C8E6C9;
+            border-radius: 3px;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #4CAF50;
+            width: 20%;
+            transition: width 0.3s;
+        }
+        
+        .question {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .option {
+            background: white;
+            border: 2px solid #C8E6C9;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .option:hover {
+            background: #F1F8E9;
+        }
+        
+        .option.selected {
+            border-color: #4CAF50;
+            background: #E8F5E9;
+        }
+        
+        .option.correct {
+            border-color: #4CAF50;
+            background: #C8E6C9;
+        }
+        
+        .option.incorrect {
+            border-color: #F44336;
+            background: #FFEBEE;
+        }
+        
+        .feedback {
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background: #C8E6C9;
+            color: #2E7D32;
+            border: 1px solid #4CAF50;
+        }
+        
+        .feedback.incorrect {
+            background: #FFEBEE;
+            color: #D32F2F;
+            border: 1px solid #F44336;
+        }
+        
+        /* ====== RESULTS ====== */
+        .score-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: #2E7D32;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .results-message {
+            background: #F1F8E9;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        /* ====== NAVIGATION ====== */
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .nav-buttons .btn {
+            flex: 1;
+        }
+        
+        /* ====== UTILITIES ====== */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-10 {
+            margin-bottom: 10px;
+        }
+        
+        .mb-15 {
+            margin-bottom: 15px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- HOME SCREEN -->
+    <div id="homeScreen" class="screen active">
+        <div class="header">
+            <h1>🌱 Sáng Tạo Số</h1>
+            <p>Kiến Tạo Xanh - Học ngay không cần đăng nhập</p>
+        </div>
+        
+        <div class="card text-center">
+            <p class="mb-10">Khám phá 5 bài học về công nghệ và môi trường</p>
+            <p class="mb-15">Mỗi bài có lý thuyết 100-200 chữ và quiz 5 câu</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">📚</div>
+                    <div>5 Bài học</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">❓</div>
+                    <div>Quiz mỗi bài</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🌍</div>
+                    <div>Bảo vệ môi trường</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <div>Bắt đầu ngay</div>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="showScreen('lessonsScreen')">
+                Bắt đầu học ngay
+            </button>
+            
+            <p style="font-size: 12px; color: #666; margin-top: 15px;">
+                Ứng dụng hoàn toàn miễn phí • Không cần đăng nhập
+            </p>
+        </div>
+    </div>
+    
+    <!-- LESSONS SCREEN -->
+    <div id="lessonsScreen" class="screen">
+        <div class="header">
+            <button class="btn-small btn-outline" style="position: absolute; left: 15px; top: 15px;" onclick="showScreen('homeScreen')">
+                ← Trang chủ
+            </button>
+            <h1>📚 Bài học</h1>
+            <p id="progressText">Chọn bài học để bắt đầu</p>
+        </div>
+        
+        <div id="lessonsContainer">
+            <!-- Lessons will be loaded here -->
+        </div>
+    </div>
+    
+    <!-- LESSON CONTENT SCREEN -->
+    <div id="lessonScreen" class="screen">
+        <div class="header">
+            <button class="btn-small btn-outline" style="position: absolute; left: 15px; top: 15px;" onclick="backToLessons()">
+                ← Quay lại
+            </button>
+            <h1 id="lessonTitle">Bài học</h1>
+            <p id="lessonSubtitle"></p>
+        </div>
+        
+        <div class="card" id="lessonContent">
+            <!-- Lesson content will be loaded here -->
+        </div>
+        
+        <div class="nav-buttons">
+            <button class="btn" onclick="startQuiz()">
+                Làm Quiz (5 câu)
+            </button>
+            <button class="btn btn-outline" onclick="backToLessons()">
+                Danh sách bài học
+            </button>
+        </div>
+    </div>
+    
+    <!-- QUIZ SCREEN -->
+    <div id="quizScreen" class="screen">
+        <div class="header">
+            <button class="btn-small btn-outline" style="position: absolute; left: 15px; top: 15px;" onclick="backToLesson()">
+                ← Quay lại
+            </button>
+            <h1 id="quizTitle">Quiz</h1>
+            <p id="quizLessonTitle"></p>
+        </div>
+        
+        <div class="quiz-progress">
+            <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                <span>Câu: <span id="currentQuestionNum">1</span>/5</span>
+                <span>Điểm: <span id="currentScore">0</span>/5</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="question" id="questionText"></div>
+            
+            <div id="optionsContainer">
+                <!-- Options will be loaded here -->
+            </div>
+            
+            <div class="feedback" id="quizFeedback"></div>
+        </div>
+        
+        <div class="nav-buttons">
+            <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()" disabled>
+                Câu trước
+            </button>
+            <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>
+                Câu tiếp
+            </button>
+            <button class="btn hidden" id="finishBtn" onclick="finishQuiz()">
+                Kết thúc
+            </button>
+        </div>
+    </div>
+    
+    <!-- RESULTS SCREEN -->
+    <div id="resultsScreen" class="screen">
+        <div class="header">
+            <h1>🎉 Quiz Hoàn Thành!</h1>
+            <p id="resultsLessonTitle"></p>
+        </div>
+        
+        <div class="card text-center">
+            <div class="score-display" id="finalScore">0/5</div>
+            <div class="mb-15" id="scorePercentage">0%</div>
+            
+            <div class="results-message" id="resultsMessage">
+                Đang tính toán kết quả...
+            </div>
+            
+            <div id="achievements" class="mb-15"></div>
+            
+            <div class="nav-buttons">
+                <button class="btn btn-outline" onclick="backToLesson()">
+                    Xem lại bài học
+                </button>
+                <button class="btn" onclick="showScreen('lessonsScreen')">
+                    Danh sách bài học
+                </button>
+                <button class="btn btn-outline" onclick="retryQuiz()">
+                    Làm lại quiz
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== APP STATE ==========
+        let currentLesson = 1;
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let userScore = 0;
+        let quizData = [];
+        
+        // ========== LESSON DATA ==========
+        const lessons = [
+            {
+                id: 1,
+                title: "Công dân số xanh là gì?",
+                description: "Hiểu về vai trò trong kỷ nguyên số",
+                completed: false,
+                score: 0,
+                content: `
+                    <div class="content-section">
+                        <h3>Định nghĩa</h3>
+                        <p>Công dân số xanh là người sử dụng công nghệ kỹ thuật số một cách có trách nhiệm với môi trường. Họ không chỉ biết dùng điện thoại, máy tính mà còn biết cách giảm tác động đến Trái Đất thông qua các hành động số thông minh.</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Trách nhiệm chính</h3>
+                        <p>Một công dân số xanh cần: Tiết kiệm năng lượng khi dùng thiết bị điện tử, giảm rác thải số (email, file không cần thiết), ưu tiên sửa chữa thay vì mua mới, và tham gia các nền tảng số vì môi trường.</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><strong>Ví dụ thực tế:</strong></p>
+                        <p>• Tắt camera khi họp online giảm 96% dữ liệu truyền tải</p>
+                        <p>• Xóa email cũ: 1 email = 4g CO₂</p>
+                        <p>• Dùng chế độ tối trên điện thoại tiết kiệm pin</p>
+                        <p>• Chọn thiết bị có chứng nhận tiết kiệm năng lượng</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Bắt đầu thế nào?</h3>
+                        <p>Bạn có thể bắt đầu ngay bằng việc: Tắt wifi khi ngủ, dọn dẹp dữ liệu rác trên điện thoại, và tải ứng dụng theo dõi tiêu thụ điện năng. Mỗi hành động nhỏ đều có ý nghĩa!</p>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                title: "Giảm rác thải điện tử",
+                description: "Cách xử lý thiết bị điện tử cũ đúng cách",
+                completed: false,
+                score: 0,
+                content: `
+                    <div class="content-section">
+                        <h3>Vấn đề nghiêm trọng</h3>
+                        <p>Mỗi năm, thế giới thải ra 50 triệu tấn rác điện tử - tương đương 5.000 tháp Eiffel! Rác điện tử chứa kim loại nặng độc hại như chì, thủy ngân, có thể ngấm vào đất và nguồn nước.</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Giải pháp 4R</h3>
+                        <p><strong>Reduce</strong> (Giảm): Mua ít hơn, dùng lâu hơn</p>
+                        <p><strong>Reuse</strong> (Tái sử dụng): Bán/cho đồ còn dùng được</p>
+                        <p><strong>Repair</strong> (Sửa chữa): Ưu tiên sửa thay vì thay mới</p>
+                        <p><strong>Recycle</strong> (Tái chế): Mang đến điểm thu gom đặc biệt</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><strong>Con số đáng suy nghĩ:</strong></p>
+                        <p>• 1 điện thoại dùng thêm 1 năm = giảm 30kg CO₂</p>
+                        <p>• 1 laptop tái chế = tiết kiệm năng lượng đủ thắp sáng 1 bóng đèn 20W trong 2 năm</p>
+                        <p>• Pin lithium từ 200 điện thoại = đủ cho 1 xe điện chạy 100km</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Ở Việt Nam</h3>
+                        <p>Các thành phố lớn đã có điểm thu gom rác điện tử. Bạn có thể tìm trên Google Maps với từ khóa "thu gom rác điện tử" hoặc tham gia các chương trình "Đổi rác lấy quà" do các siêu thị điện máy tổ chức.</p>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                title: "AI bảo vệ môi trường",
+                description: "Ứng dụng trí tuệ nhân tạo cho Trái Đất",
+                completed: false,
+                score: 0,
+                content: `
+                    <div class="content-section">
+                        <h3>AI là gì trong bảo vệ môi trường?</h3>
+                        <p>Trí tuệ nhân tạo (AI) đang trở thành công cụ mạnh mẽ để giải quyết các vấn đề môi trường. AI có thể phân tích lượng dữ liệu khổng lồ mà con người không thể xử lý thủ công, từ đó đưa ra các giải pháp tối ưu.</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Ứng dụng thực tế</h3>
+                        <p><strong>Giám sát rừng:</strong> AI phân tích ảnh vệ tinh phát hiện phá rừng trái phép</p>
+                        <p><strong>Tối ưu giao thông:</strong> Giảm ùn tắc, tiết kiệm 10-15% nhiên liệu</p>
+                        <p><strong>Dự báo thiên tai:</strong> Dự đoán lũ lụt, hạn hán chính xác hơn</p>
+                        <p><strong>Quản lý rác thải:</strong> Camera AI phân loại rác tự động</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><strong>Kết quả ấn tượng:</strong></p>
+                        <p>• Ở Amazon, AI giúp giảm 70% tốc độ phá rừng</p>
+                        <p>• Tại Hà Lan, AI tối ưu lộ trình xe rác giảm 20% nhiên liệu</p>
+                        <p>• Ở Việt Nam, AI dự báo lũ với độ chính xác 85%</p>
+                        <p>• Hệ thống AI quản lý điện giúp tiết kiệm 15% năng lượng</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Cơ hội cho bạn</h3>
+                        <p>Bạn có thể học lập trình AI cơ bản qua các khóa học online miễn phí. Các cuộc thi như "AI for Earth" của Microsoft luôn tìm kiếm ý tưởng mới từ học sinh, sinh viên.</p>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                title: "Năng lượng tái tạo & Công nghệ",
+                description: "Kết hợp năng lượng sạch với giải pháp số",
+                completed: false,
+                score: 0,
+                content: `
+                    <div class="content-section">
+                        <h3>Công nghệ thúc đẩy năng lượng sạch</h3>
+                        <p>Công nghệ số đang làm cho năng lượng tái tạo (mặt trời, gió, thủy điện) trở nên hiệu quả và dễ tiếp cận hơn. Từ ứng dụng theo dõi đến hệ thống quản lý thông minh, công nghệ là chìa khóa cho tương lai năng lượng sạch.</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Ứng dụng cho mọi người</h3>
+                        <p><strong>Theo dõi sản lượng:</strong> App hiển thị điện mặt trời tạo ra theo thời gian thực</p>
+                        <p><strong>Chia sẻ năng lượng:</strong> Nền tảng P2P cho phép bán điện dư thừa cho hàng xóm</p>
+                        <p><strong>Dự báo thời tiết:</strong> AI dự đoán sản lượng gió/mặt trời cho ngày tiếp theo</p>
+                        <p><strong>Quản lý tiêu thụ:</strong> Thiết bị IoT tự động bật/tắt thiết bị khi có năng lượng dồi dào</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><strong>Dành cho hộ gia đình:</strong></p>
+                        <p>• Lắp hệ thống điện mặt trời áp mái 3kW: đủ dùng cho gia đình 4 người</p>
+                        <p>• Chi phí đầu tư: 40-60 triệu, hoàn vốn sau 5-7 năm</p>
+                        <p>• App theo dõi: biết được mình đã tiết kiệm bao nhiêu kg CO₂</p>
+                        <p>• Có thể bán điện dư cho EVN với giá 1.900đ/kWh</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Lợi ích kép</h3>
+                        <p>Vừa tiết kiệm tiền điện, vừa bảo vệ môi trường. Mỗi 1kW điện mặt trời = giảm 1,5 tấn CO₂/năm = trồng 50 cây xanh. Tại Việt Nam, điện mặt trời đã cung cấp đủ điện cho 5 triệu hộ dân.</p>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                title: "Sáng tạo số vì Trái Đất",
+                description: "Ý tưởng công nghệ cho phát triển bền vững",
+                completed: false,
+                score: 0,
+                content: `
+                    <div class="content-section">
+                        <h3>Sáng tạo số là gì?</h3>
+                        <p>Sáng tạo số (Digital Creativity) là việc sử dụng công cụ kỹ thuật số để tạo ra giải pháp sáng tạo cho các vấn đề thực tế. Trong bảo vệ môi trường, đó là việc dùng công nghệ để giải quyết thách thức về khí hậu, rác thải, ô nhiễm.</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Ví dụ thành công</h3>
+                        <p><strong>Ecosia:</strong> Search engine trồng cây (80 triệu cây đã trồng)</p>
+                        <p><strong>Olio:</strong> App chia sẻ thức ăn thừa (giảm 30 tấn rác/ngày)</p>
+                        <p><strong>Forest:</strong> App tập trung, trồng cây thật (1 triệu cây đã trồng)</p>
+                        <p><strong>JouleBug:</strong> Game hóa hành động xanh (100.000 người dùng)</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><strong>Dự án từ học sinh Việt Nam:</strong></p>
+                        <p>• App "Đổi rác lấy cây" - học sinh Hà Nội: Thu gom rác tái chế đổi cây xanh</p>
+                        <p>• Hệ thống cảm biến đo chất lượng nước - học sinh Cần Thơ: Giám sát ô nhiễm kênh rạch</p>
+                        <p>• Game "Rác đúng chỗ" - học sinh TP.HCM: Dạy trẻ em phân loại rác qua game</p>
+                        <p>• Website "Xanh tôi sống" - sinh viên Đà Nẵng: Bản đồ điểm thu gom rác tái chế</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Bắt đầu từ đâu?</h3>
+                        <p>Bạn có thể: Tham gia cuộc thi STEM về môi trường, học lập trình cơ bản (Python, JavaScript), tham gia hackathon "Tech for Green", hoặc đơn giản là cải tiến một quy trình hiện có bằng công nghệ. Ý tưởng nhỏ cũng có thể tạo ra thay đổi lớn!</p>
+                    </div>
+                `
+            }
+        ];
+
+        // ========== QUIZ DATA ==========
+        const quizzes = [
+            [
+                {
+                    question: "Công dân số xanh là người như thế nào?",
+                    options: [
+                        "Luôn mua điện thoại mới nhất",
+                        "Dùng công nghệ có trách nhiệm với môi trường",
+                        "Chỉ dùng máy tính chơi game",
+                        "Không quan tâm đến tiết kiệm điện"
+                    ],
+                    correct: 1,
+                    explanation: "Đúng! Công dân số xanh dùng công nghệ nhưng vẫn bảo vệ môi trường."
+                },
+                {
+                    question: "Hành động nào KHÔNG phải của công dân số xanh?",
+                    options: [
+                        "Tắt máy tính khi không dùng",
+                        "Xóa email rác thường xuyên",
+                        "In tất cả tài liệu ra giấy",
+                        "Dùng ứng dụng thay vì in ấn"
+                    ],
+                    correct: 2,
+                    explanation: "In nhiều giấy là hành động không thân thiện với môi trường."
+                },
+                {
+                    question: "Mỗi email rác tốn bao nhiêu năng lượng?",
+                    options: [
+                        "Bằng 1 bóng đèn sáng 5 phút",
+                        "Bằng 1 bóng đèn sáng 1 giờ",
+                        "Gần như không tốn năng lượng",
+                        "Bằng 1 chiếc ô tô chạy 1km"
+                    ],
+                    correct: 0,
+                    explanation: "Mỗi email rác tốn năng lượng bằng 1 bóng đèn 5 phút. Hãy xóa email rác!"
+                },
+                {
+                    question: "Lợi ích của việc dùng thiết bị lâu hơn?",
+                    options: [
+                        "Tiết kiệm tiền",
+                        "Giảm rác điện tử",
+                        "Cả hai đáp án trên",
+                        "Không có lợi ích gì"
+                    ],
+                    correct: 2,
+                    explanation: "Đúng! Dùng đồ lâu vừa tiết kiệm tiền, vừa giảm rác thải."
+                },
+                {
+                    question: "Bạn nên làm gì với điện thoại cũ?",
+                    options: [
+                        "Vứt vào thùng rác thường",
+                        "Cất vào ngăn kéo mãi mãi",
+                        "Mang đến điểm thu gom rác điện tử",
+                        "Chôn trong vườn"
+                    ],
+                    correct: 2,
+                    explanation: "Đúng! Rác điện tử cần được xử lý đặc biệt để không gây ô nhiễm."
+                }
+            ],
+            [
+                {
+                    question: "Rác điện tử chứa chất gì nguy hiểm?",
+                    options: ["Vitamin", "Chất béo", "Kim loại nặng", "Đường"],
+                    correct: 2,
+                    explanation: "Đúng! Pin, màn hình chứa chì, thủy ngân rất độc."
+                },
+                {
+                    question: "1 điện thoại dùng thêm 1 năm giảm bao nhiêu CO₂?",
+                    options: ["30kg", "5kg", "100kg", "1kg"],
+                    correct: 0,
+                    explanation: "30kg CO₂ - bằng lượng 1 cây xanh hấp thụ trong 2 năm!"
+                },
+                {
+                    question: "Nên làm gì với pin cũ?",
+                    options: [
+                        "Vứt chung với rác thường",
+                        "Đốt để tiêu hủy",
+                        "Bỏ vào thùng rác đặc biệt",
+                        "Thả xuống sông"
+                    ],
+                    correct: 2,
+                    explanation: "Pin phải được thu gom riêng để xử lý an toàn."
+                },
+                {
+                    question: "Thế giới thải bao nhiêu rác điện tử mỗi năm?",
+                    options: ["1 triệu tấn", "50 triệu tấn", "100 nghìn tấn", "5 tỷ tấn"],
+                    correct: 1,
+                    explanation: "50 triệu tấn - nặng bằng 5.000 tháp Eiffel!"
+                },
+                {
+                    question: "Cách nào giảm rác điện tử hiệu quả?",
+                    options: [
+                        "Luôn mua mới",
+                        "Sửa chữa thay vì thay mới",
+                        "Vứt đi khi chán",
+                        "Không dùng đồ điện tử"
+                    ],
+                    correct: 1,
+                    explanation: "Sửa chữa giúp đồ dùng lâu hơn, ít rác thải hơn."
+                }
+            ],
+            [
+                {
+                    question: "AI có thể giúp gì cho môi trường?",
+                    options: [
+                        "Tối ưu lộ trình giao hàng",
+                        "Tạo nhiều email rác hơn",
+                        "Làm thiết bị nhanh hỏng hơn",
+                        "Tăng tiêu thụ điện"
+                    ],
+                    correct: 0,
+                    explanation: "AI tối ưu lộ trình giúp xe chạy ít hơn, giảm nhiên liệu 10%."
+                },
+                {
+                    question: "Ở Amazon, AI giúp giảm bao nhiêu % tốc độ phá rừng?",
+                    options: ["20%", "50%", "70%", "90%"],
+                    correct: 2,
+                    explanation: "AI phân tích ảnh vệ tinh giúp giảm 70% tốc độ phá rừng."
+                },
+                {
+                    question: "AI trong nông nghiệp giúp gì?",
+                    options: [
+                        "Dùng nhiều thuốc trừ sâu hơn",
+                        "Tưới nước lãng phí",
+                        "Dự đoán sâu bệnh chính xác",
+                        "Làm đất ô nhiễm hơn"
+                    ],
+                    correct: 2,
+                    explanation: "AI phân tích hình ảnh lá cây để phát hiện bệnh sớm."
+                },
+                {
+                    question: "AI có thể dự báo gì về môi trường?",
+                    options: [
+                        "Chỉ dự báo thời tiết",
+                        "Dự báo chất lượng không khí",
+                        "Dự báo động đất",
+                        "Tất cả các ý trên"
+                    ],
+                    correct: 3,
+                    explanation: "AI có thể dự báo nhiều yếu tố môi trường khác nhau."
+                },
+                {
+                    question: "Học sinh có thể học AI từ đâu?",
+                    options: [
+                        "Không thể học vì quá khó",
+                        "Chỉ học ở đại học",
+                        "Các khóa học online miễn phí",
+                        "Phải ra nước ngoài học"
+                    ],
+                    correct: 2,
+                    explanation: "Có nhiều khóa học AI miễn phí trên Coursera, edX, YouTube."
+                }
+            ],
+            [
+                {
+                    question: "Điện mặt trời 3kW đủ cho gia đình mấy người?",
+                    options: ["1 người", "2 người", "4 người", "10 người"],
+                    correct: 2,
+                    explanation: "3kW đủ cho gia đình 4 người với mức tiêu thụ trung bình."
+                },
+                {
+                    question: "App theo dõi điện mặt trời cho biết gì?",
+                    options: [
+                        "Chỉ biết có nắng hay không",
+                        "Sản lượng điện theo thời gian thực",
+                        "Giá điện của EVN",
+                        "Tuổi thọ tấm pin"
+                    ],
+                    correct: 1,
+                    explanation: "App hiển thị sản lượng điện đang tạo ra và tổng tích lũy."
+                },
+                {
+                    question: "Thời gian hoàn vốn điện mặt trời áp mái?",
+                    options: ["1-2 năm", "5-7 năm", "10-15 năm", "20 năm"],
+                    correct: 1,
+                    explanation: "Với giá điện hiện tại, thường hoàn vốn sau 5-7 năm."
+                },
+                {
+                    question: "1kW điện mặt trời giảm bao nhiêu CO₂/năm?",
+                    options: ["0.1 tấn", "0.5 tấn", "1.5 tấn", "5 tấn"],
+                    correct: 2,
+                    explanation: "1kW điện mặt trời = giảm 1,5 tấn CO₂/năm = trồng 50 cây xanh."
+                },
+                {
+                    question: "Có thể bán điện dư cho ai?",
+                    options: [
+                        "Chỉ dùng cho nhà mình",
+                        "Bán cho hàng xóm trực tiếp",
+                        "Bán cho EVN",
+                        "Không thể bán được"
+                    ],
+                    correct: 2,
+                    explanation: "Theo cơ chế mua bán điện dư, EVN mua lại với giá 1.900đ/kWh."
+                }
+            ],
+            [
+                {
+                    question: "Sáng tạo số là gì?",
+                    options: [
+                        "Chỉ vẽ trên máy tính",
+                        "Dùng công cụ số tạo giải pháp sáng tạo",
+                        "Chơi game sáng tạo",
+                        "Mua đồ công nghệ mới"
+                    ],
+                    correct: 1,
+                    explanation: "Đúng! Sáng tạo số là dùng công cụ kỹ thuật số để giải quyết vấn đề."
+                },
+                {
+                    question: "Ecosia là gì?",
+                    options: [
+                        "Mạng xã hội mới",
+                        "Search engine trồng cây",
+                        "App chụp ảnh",
+                        "Game trồng cây ảo"
+                    ],
+                    correct: 1,
+                    explanation: "Ecosia dùng 80% lợi nhuận từ tìm kiếm để trồng cây thật."
+                },
+                {
+                    question: "Forest app hoạt động thế nào?",
+                    options: [
+                        "Trồng cây ảo trong game",
+                        "Trồng cây thật khi bạn tập trung làm việc",
+                        "Chỉ đếm bước chân",
+                        "Không liên quan đến cây"
+                    ],
+                    correct: 1,
+                    explanation: "Bạn tập trung không dùng điện thoại, app sẽ trồng cây thật."
+                },
+                {
+                    question: "Học sinh Việt Nam đã làm dự án gì?",
+                    options: [
+                        "Chỉ học, không làm dự án",
+                        "Toàn dự án về game",
+                        "Nhiều dự án về môi trường",
+                        "Chỉ làm khi ra nước ngoài"
+                    ],
+                    correct: 2,
+                    explanation: "Nhiều học sinh đã làm dự án về môi trường và đoạt giải quốc tế."
+                },
+                {
+                    question: "Bắt đầu sáng tạo số từ đâu?",
+                    options: [
+                        "Chờ có ý tưởng lớn",
+                        "Bắt đầu từ giải quyết vấn đề nhỏ quanh mình",
+                        "Phải biết lập trình giỏi",
+                        "Cần nhiều tiền đầu tư"
+                    ],
+                    correct: 1,
+                    explanation: "Ý tưởng nhỏ giải quyết vấn đề thực tế là khởi đầu tốt nhất."
+                }
+            ]
+        ];
+
+        // ========== SCREEN MANAGEMENT ==========
+        function showScreen(screenId) {
+            var screens = document.getElementsByClassName('screen');
+            for (var i = 0; i < screens.length; i++) {
+                screens[i].classList.remove('active');
+            }
+            document.getElementById(screenId).classList.add('active');
+            
+            if (screenId === 'lessonsScreen') {
+                updateLessonsScreen();
+            }
+        }
+
+        // ========== LESSONS FUNCTIONS ==========
+        function updateLessonsScreen() {
+            var container = document.getElementById('lessonsContainer');
+            container.innerHTML = '';
+            
+            var completedCount = 0;
+            
+            for (var i = 0; i < lessons.length; i++) {
+                var lesson = lessons[i];
+                if (lesson.completed) completedCount++;
+                
+                var card = document.createElement('div');
+                card.className = 'lesson-card' + (lesson.completed ? ' completed' : '');
+                card.onclick = (function(lessonId) {
+                    return function() {
+                        loadLesson(lessonId);
+                    };
+                })(lesson.id);
+                
+                card.innerHTML = `
+                    <div>
+                        <span class="lesson-number">${lesson.id}</span>
+                        <span class="lesson-title">${lesson.title}</span>
+                    </div>
+                    <p style="color: #666; font-size: 14px; margin: 5px 0 0 40px;">${lesson.description}</p>
+                    <div class="lesson-status" style="margin-left: 40px;">
+                        ${lesson.completed ? 
+                            `✅ Đã hoàn thành | 🏆 ${lesson.score}/5 điểm` : 
+                            '📖 Chưa học'}
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            }
+            
+            document.getElementById('progressText').textContent = `Đã hoàn thành: ${completedCount}/5 bài`;
+        }
+
+        function loadLesson(lessonId) {
+            currentLesson = lessonId;
+            var lesson = lessons[lessonId - 1];
+            
+            document.getElementById('lessonTitle').textContent = `Bài ${lessonId}: ${lesson.title}`;
+            document.getElementById('lessonSubtitle').textContent = lesson.description;
+            document.getElementById('lessonContent').innerHTML = lesson.content;
+            
+            showScreen('lessonScreen');
+        }
+
+        function backToLessons() {
+            showScreen('lessonsScreen');
+        }
+
+        function backToLesson() {
+            loadLesson(currentLesson);
+        }
+
+        // ========== QUIZ FUNCTIONS ==========
+        function startQuiz() {
+            currentQuestion = 0;
+            userScore = 0;
+            userAnswers = [];
+            quizData = quizzes[currentLesson - 1];
+            
+            document.getElementById('quizTitle').textContent = `Quiz Bài ${currentLesson}`;
+            document.getElementById('quizLessonTitle').textContent = lessons[currentLesson - 1].title;
+            
+            loadQuestion();
+            showScreen('quizScreen');
+        }
+
+        function loadQuestion() {
+            var question = quizData[currentQuestion];
+            
+            document.getElementById('currentQuestionNum').textContent = currentQuestion + 1;
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('currentScore').textContent = userScore;
+            
+            var progressPercent = ((currentQuestion + 1) / quizData.length) * 100;
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+            
+            var container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            
+            for (var i = 0; i < question.options.length; i++) {
+                var option = document.createElement('div');
+                option.className = 'option';
+                option.textContent = String.fromCharCode(65 + i) + '. ' + question.options[i];
+                option.onclick = (function(index, optElement) {
+                    return function() {
+                        selectAnswer(index, optElement);
+                    };
+                })(i, option);
+                
+                if (userAnswers[currentQuestion] !== undefined) {
+                    if (i === question.correct) {
+                        option.classList.add('correct');
+                    } else if (i === userAnswers[currentQuestion]) {
+                        option.classList.add('incorrect');
+                    }
+                    option.style.pointerEvents = 'none';
+                }
+                
+                container.appendChild(option);
+            }
+            
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').disabled = userAnswers[currentQuestion] === undefined;
+            
+            if (currentQuestion === quizData.length - 1) {
+                document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('finishBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('nextBtn').classList.remove('hidden');
+                document.getElementById('finishBtn').classList.add('hidden');
+            }
+            
+            document.getElementById('quizFeedback').style.display = 'none';
+        }
+
+        function selectAnswer(answerIndex, buttonElement) {
+            var question = quizData[currentQuestion];
+            userAnswers[currentQuestion] = answerIndex;
+            
+            var options = document.querySelectorAll('#optionsContainer .option');
+            for (var i = 0; i < options.length; i++) {
+                options[i].style.pointerEvents = 'none';
+                if (i === question.correct) {
+                    options[i].classList.add('correct');
+                }
+                if (options[i] === buttonElement && answerIndex !== question.correct) {
+                    options[i].classList.add('incorrect');
+                }
+            }
+            
+            var feedback = document.getElementById('quizFeedback');
+            if (answerIndex === question.correct) {
+                feedback.textContent = '✅ Đúng! ' + question.explanation;
+                feedback.className = 'feedback correct';
+                userScore++;
+                document.getElementById('currentScore').textContent = userScore;
+            } else {
+                feedback.textContent = '❌ Chưa đúng. ' + question.explanation;
+                feedback.className = 'feedback incorrect';
+            }
+            feedback.style.display = 'block';
+            
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('finishBtn').disabled = false;
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            var lesson = lessons[currentLesson - 1];
+            lesson.completed = true;
+            lesson.score = userScore;
+            
+            saveProgress();
+            showResults();
+        }
+
+        function showResults() {
+            var lesson = lessons[currentLesson - 1];
+            var percentage = (userScore / quizData.length) * 100;
+            
+            document.getElementById('resultsLessonTitle').textContent = `Bài ${currentLesson}: ${lesson.title}`;
+            document.getElementById('finalScore').textContent = userScore + '/5';
+            document.getElementById('scorePercentage').textContent = percentage.toFixed(0) + '%';
+            
+            var message = '';
+            var achievement = '';
+            
+            if (percentage >= 90) {
+                message = '🎉 Xuất sắc! Bạn thực sự hiểu rõ bài học này!';
+                achievement = '🏆 Huy chương vàng';
+            } else if (percentage >= 70) {
+                message = '👍 Tốt! Bạn đã nắm được kiến thức cơ bản.';
+                achievement = '🥈 Huy chương bạc';
+            } else if (percentage >= 50) {
+                message = '👌 Khá! Hãy xem lại các câu sai để cải thiện.';
+                achievement = '🥉 Huy chương đồng';
+            } else {
+                message = '📚 Cần ôn tập thêm! Hãy đọc lại bài học kỹ hơn.';
+                achievement = '🌱 Tiếp tục cố gắng';
+            }
+            
+            document.getElementById('resultsMessage').textContent = message;
+            document.getElementById('achievements').innerHTML = 
+                '<div style="background: #C8E6C9; color: #2E7D32; padding: 8px 16px; border-radius: 20px; display: inline-block;">' + 
+                achievement + '</div>';
+            
+            showScreen('resultsScreen');
+            updateLessonsScreen();
+        }
+
+        function retryQuiz() {
+            startQuiz();
+        }
+
+        // ========== PROGRESS SAVING ==========
+        function saveProgress() {
+            var progress = [];
+            for (var i = 0; i < lessons.length; i++) {
+                progress.push({
+                    completed: lessons[i].completed,
+                    score: lessons[i].score
+                });
+            }
+            localStorage.setItem('green_learning_progress', JSON.stringify(progress));
+        }
+
+        function loadProgress() {
+            var savedProgress = localStorage.getItem('green_learning_progress');
+            if (savedProgress) {
+                var progress = JSON.parse(savedProgress);
+                for (var i = 0; i < progress.length && i < lessons.length; i++) {
+                    lessons[i].completed = progress[i].completed;
+                    lessons[i].score = progress[i].score;
+                }
+            }
+        }
+
+        // ========== INITIALIZATION ==========
+        window.addEventListener('load', function() {
+            loadProgress();
+            updateLessonsScreen();
+            
+            window.addEventListener('beforeunload', saveProgress);
+        });
+    </script>
+</body>
+</html>
